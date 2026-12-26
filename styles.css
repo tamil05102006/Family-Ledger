@@ -1,0 +1,234 @@
+:root {
+  --fl-surface: #F8FAFC;
+  --fl-card: #FFFFFF;
+  --fl-card-muted: #F1F5F9;
+  --fl-text: #1E293B;
+  --fl-text-muted: #64748B;
+  --fl-border: #E2E8F0;
+  --fl-primary: #15803D;
+  --fl-primary-dark: #14532D;
+  --fl-income: #16A34A;
+  --fl-expense: #DC2626;
+  --fl-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --fl-shadow-hover: 0 6px 18px rgba(15, 23, 42, 0.07), 0 2px 4px rgba(15, 23, 42, 0.04);
+}
+
+html.dark {
+  --fl-surface: #0F172A;
+  --fl-card: #1E293B;
+  --fl-card-muted: #334155;
+  --fl-text: #F8FAFC;
+  --fl-text-muted: #94A3B8;
+  --fl-border: #334155;
+  --fl-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --fl-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Source Sans 3", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--fl-surface);
+  color: var(--fl-text);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Smooth momentum touch scrolling for responsive tables */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* Mobile bottom nav safe area & comfortable tap spacing */
+#mobile-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  height: calc(4rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Prevent iOS Safari zoom on input focus and improve touch target feel */
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  #modal-root > div {
+    max-height: 90dvh;
+    width: 100%;
+  }
+  main {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Elevation & subtle interactive hover per DESIGN.md */
+.fl-card {
+  background-color: var(--fl-card);
+  border: 1px solid var(--fl-border);
+  box-shadow: var(--fl-shadow);
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.fl-card-interactive {
+  cursor: pointer;
+}
+
+.fl-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--fl-shadow-hover);
+  border-color: #16A34A;
+}
+
+/* Dark mode SVG text/grid polish */
+html.dark .chart-grid {
+  stroke: #334155;
+}
+
+html.dark .chart-label {
+  fill: #94A3B8;
+}
+
+html.dark .chart-label-strong {
+  fill: #F8FAFC;
+}
+
+html.dark .chart-track {
+  stroke: #334155;
+}
+
+html.dark .chart-area {
+  fill: #14532D;
+  opacity: 0.45;
+}
+
+html.dark .chart-donut-center {
+  fill: #F8FAFC;
+}
+
+html.dark .chart-donut-sub {
+  fill: #94A3B8;
+}
+
+/* Animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalEnter {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pulseMic {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+  50% { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(22, 163, 74, 0); }
+}
+
+.animate-float {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUp 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.animate-modal {
+  animation: modalEnter 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.animate-mic {
+  animation: pulseMic 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-fade-up,
+  .animate-modal,
+  .animate-mic {
+    animation: none !important;
+  }
+  .fl-card,
+  .fl-card-interactive {
+    transition: none !important;
+  }
+}
+
+/* Chart hover tooltip */
+.fl-tooltip {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  background: #0F172A;
+  color: #F8FAFC;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+}
+
+/* Print Styles */
+@media print {
+  aside,
+  header,
+  .no-print,
+  #mobile-bottom-nav,
+  #toast-container {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .fl-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

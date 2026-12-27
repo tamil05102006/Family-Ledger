@@ -363,7 +363,7 @@ function renderLogin() {
                 <input type="checkbox" checked class="rounded border-border text-primary-green focus:ring-primary-green">
                 <span class="font-body text-body-md">${t('login_remember')}</span>
               </label>
-              <button type="button" onclick="showToast('Password reset link sent to your Gmail ID')" class="font-label text-label-lg text-primary-green dark:text-dark-primary hover:underline cursor-pointer">${t('login_forgot')}</button>
+              <button type="button" onclick="handleForgotPassword()" class="font-label text-label-lg text-primary-green dark:text-dark-primary hover:underline cursor-pointer">${t('login_forgot')}</button>
             </div>
 
             <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:ring-offset-2 transition-colors duration-state-change cursor-pointer mt-1">
@@ -444,7 +444,7 @@ function renderSidebarContent() {
 
 function renderShell(innerHtml) {
   const unread = state.notifications.filter((n) => !n.read).length;
-  return `<div class="min-h-screen w-full overflow-x-hidden flex bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface">
+  return `<div class="min-h-screen w-full overflow-x-clip flex bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface">
     <!-- Persistent Desktop Sidebar -->
     <aside class="hidden lg:flex w-64 shrink-0 bg-light-surface-container dark:bg-dark-surface-container border-r border-light-outline-variant dark:border-dark-outline-variant sticky top-0 h-screen overflow-y-auto flex-col justify-between p-gutter-md">
       ${renderSidebarContent()}
@@ -479,7 +479,7 @@ function renderShell(innerHtml) {
           </a>
           <div class="hidden sm:flex relative items-center w-full min-w-0">
             <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none">search</span>
-            <input id="global-search" type="search" value="${escapeHtml(searchQuery)}" oninput="handleGlobalSearch(this.value)" placeholder="${t('search_placeholder')}" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface pl-10 pr-3 py-2 text-body-md placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-primary-green focus:ring-1 focus:ring-primary-green focus:outline-none">
+            <input id="global-search" type="search" value="${escapeHtml(searchQuery)}" oninput="handleGlobalSearch(this.value)" onkeydown="if(event.key==='Enter'){searchQuery=this.value;navigate('history');}" placeholder="${t('search_placeholder')}" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface pl-10 pr-3 py-2 text-body-md placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-primary-green focus:ring-1 focus:ring-primary-green focus:outline-none">
           </div>
         </div>
 
@@ -543,11 +543,11 @@ function renderShell(innerHtml) {
     <!-- Mobile Bottom Navigation -->
     <nav id="mobile-bottom-nav" aria-label="Mobile quick navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-5 h-16">
       ${[
-        { id: 'dashboard', icon: 'dashboard', label: t('nav_dashboard') },
-        { id: 'home', icon: 'home', label: t('biz_home') },
-        { id: 'animals', icon: 'pets', label: t('biz_animals') },
-        { id: 'agriculture', icon: 'eco', label: 'Agri' },
-        { id: 'power-loom', icon: 'precision_manufacturing', label: 'Loom' },
+        { id: 'dashboard', icon: 'dashboard', label: state.lang === 'ta' ? 'முகப்பு' : 'Dashboard' },
+        { id: 'home', icon: 'home', label: state.lang === 'ta' ? 'வீடு' : 'Home' },
+        { id: 'animals', icon: 'pets', label: state.lang === 'ta' ? 'பண்ணை' : 'Animals' },
+        { id: 'agriculture', icon: 'eco', label: state.lang === 'ta' ? 'விவ.' : 'Agri' },
+        { id: 'power-loom', icon: 'precision_manufacturing', label: state.lang === 'ta' ? 'தறி' : 'Loom' },
       ]
         .map((tab) => {
           const active = currentRoute === tab.id;
@@ -1871,9 +1871,14 @@ function renderSavings() {
 /* ==================== FAMILY MEMBERS ==================== */
 function renderMembers() {
   return `
-    <div>
-      <h1 class="font-headline text-headline-lg">${t('nav_members')}</h1>
-      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Role-based family access across household and business ledgers</p>
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <h1 class="font-headline text-headline-lg">${t('nav_members')}</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Role-based family access across household and business ledgers</p>
+      </div>
+      <button type="button" onclick="openMemberModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer no-print">
+        <span class="material-symbols-outlined text-[18px]">person_add</span><span>Add Member</span>
+      </button>
     </div>
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
       ${state.members.length ? state.members
@@ -1954,6 +1959,8 @@ function renderSettings() {
 function openModal(title, bodyHtml) {
   const root = document.getElementById('modal-root');
   if (!root) return;
+  root.setAttribute('role', 'dialog');
+  root.setAttribute('aria-modal', 'true');
   root.innerHTML = `<div class="animate-modal fl-card rounded-lg w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl">
     <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
       <h2 class="font-headline text-title-lg">${escapeHtml(title)}</h2>
@@ -1973,6 +1980,8 @@ function closeModal() {
   const root = document.getElementById('modal-root');
   if (root) {
     root.hidden = true;
+    root.removeAttribute('role');
+    root.removeAttribute('aria-modal');
     root.innerHTML = '';
   }
 }
@@ -2095,15 +2104,15 @@ function openAnimalModal() {
   openModal(
     t('btn_add_animal'),
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitAnimal(event)">
-      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Batch / Group Name</span><input name="group" required placeholder="Sahiwal Cows (Batch C)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-      <div class="grid grid-cols-2 gap-gutter-sm">
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Batch / Group Name</span><input name="group" required placeholder="e.g. Cows Batch A" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Type</span><select name="type" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Cow">Cow</option><option value="Goat">Goat</option></select></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Quantity</span><input name="qty" type="number" min="1" required value="2" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Quantity</span><input name="qty" type="number" min="1" required placeholder="e.g. 2" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Daily Milk (L)</span><input name="dailyMilk" type="number" min="0" required value="14" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Sales Qty (L)</span><input name="salesQty" type="number" min="0" required value="12" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Price / L (₹)</span><input name="price" type="number" min="1" required value="55" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Daily Milk (L)</span><input name="dailyMilk" type="number" min="0" required placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Sales Qty (L)</span><input name="salesQty" type="number" min="0" required placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Price / L (₹)</span><input name="price" type="number" min="0" required placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
@@ -2117,17 +2126,17 @@ function openCropModal() {
   openModal(
     t('btn_add_crop'),
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitCrop(event)">
-      <div class="grid grid-cols-2 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Crop Name</span><input name="name" required placeholder="Turmeric" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Crop Name</span><input name="name" required placeholder="e.g. Paddy" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
         <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Season</span><select name="season" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Samba">Samba</option><option value="Kuruvai">Kuruvai</option><option value="Annual">Annual</option></select></label>
       </div>
-      <div class="grid grid-cols-2 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Land Plot</span><input name="land" required placeholder="West Canal Plot" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Acres</span><input name="acres" type="number" step="0.5" min="0.5" required value="2.0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Land Plot</span><input name="land" required placeholder="Plot name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Acres</span><input name="acres" type="number" step="0.5" min="0.5" required placeholder="e.g. 2.0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       </div>
-      <div class="grid grid-cols-2 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Production (Tons)</span><input name="production" type="number" step="0.1" min="0" required value="2.2" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Est. Profit (₹)</span><input name="profit" type="number" min="0" required value="8500" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Production (Tons)</span><input name="production" type="number" step="0.1" min="0" required placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Est. Profit (₹)</span><input name="profit" type="number" min="0" required placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
@@ -2139,12 +2148,12 @@ function openCropModal() {
 
 function openLoomModal() {
   openModal(
-    t('btn_add_prod'),
+    'Add Customer Order',
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitLoomOrder(event)">
-      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Customer Name</span><input name="customer" required placeholder="Coimbatore Weaves" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Customer Name</span><input name="customer" required placeholder="Enter customer name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Cloth (m)</span><input name="meters" type="number" min="1" required value="600" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Amount (₹)</span><input name="amount" type="number" min="1" required value="15600" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Cloth (m)</span><input name="meters" type="number" min="1" required placeholder="e.g. 500" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Amount (₹)</span><input name="amount" type="number" min="1" required placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
         <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Status</span><select name="status" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Pending">Pending</option><option value="Paid">Paid</option></select></label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
@@ -2159,11 +2168,11 @@ function openGoalModal() {
   openModal(
     'New Savings Goal',
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitGoal(event)">
-      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Goal Name</span><input name="name" required placeholder="New Milking Machine" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Goal Name</span><input name="name" required placeholder="Enter goal name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Target (₹)</span><input name="target" type="number" min="100" required value="75000" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Saved (₹)</span><input name="saved" type="number" min="0" required value="15000" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Target Date</span><input name="due" required value="Oct 2027" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Target (₹)</span><input name="target" type="number" min="100" required placeholder="e.g. 50000" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Saved (₹)</span><input name="saved" type="number" min="0" required placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Target Date</span><input name="due" type="month" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
@@ -2171,6 +2180,68 @@ function openGoalModal() {
       </div>
     </form>`
   );
+}
+
+function openMemberModal() {
+  openModal(
+    'Add Family Member',
+    `<form class="flex flex-col gap-gutter-md" onsubmit="submitMember(event)">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Full Name</span><input name="name" required placeholder="Enter full name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Username / Handle</span><input name="handle" required placeholder="e.g. member1" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Role</span><select name="role" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Family Member">Family Member</option><option value="Admin">Admin</option><option value="Viewer">Viewer</option></select></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Access</span><select name="access" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Editor">Editor</option><option value="Full Access">Full Access</option><option value="Viewer">Viewer</option></select></label>
+      </div>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Ledgers</span><input name="ventures" required placeholder="e.g. Home, Animals, Agriculture, Power Loom" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
+        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">Add Member</button>
+      </div>
+    </form>`
+  );
+}
+
+function submitMember(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const name = String(fd.get('name')).trim();
+  const handle = String(fd.get('handle')).trim().toLowerCase().replace(/\s+/g, '.');
+  if (state.members.some((m) => m.handle === handle)) {
+    showToast('Member handle already exists', 'error');
+    return;
+  }
+  const initials = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'FM';
+  state.members.push({
+    name,
+    handle,
+    role: String(fd.get('role')),
+    access: String(fd.get('access')),
+    ventures: String(fd.get('ventures')).trim(),
+    initials,
+    avatar: '',
+  });
+  saveState(state);
+  closeModal();
+  showToast(`Added ${name}`);
+  render();
+}
+
+function handleForgotPassword() {
+  const email = (document.getElementById('login-email')?.value || '').trim().toLowerCase();
+  const errEl = document.getElementById('login-error');
+  if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
+    if (errEl) {
+      errEl.textContent = state.lang === 'ta'
+        ? 'முதலில் சரியான Gmail ID ஐ உள்ளிடவும் (name@gmail.com).'
+        : 'Enter your Gmail ID first (e.g. name@gmail.com) to reset password.';
+      errEl.hidden = false;
+    }
+    return;
+  }
+  if (errEl) errEl.hidden = true;
+  showToast(`Password reset instructions prepared for ${email}`);
 }
 
 /* ==================== ACTION HANDLERS ==================== */
@@ -3105,19 +3176,27 @@ function toggleCropStatus(id) {
   render();
 }
 
+function nextOrderId() {
+  const maxNum = state.loomOrders.reduce((mx, o) => {
+    const m = String(o.id || '').match(/(\d+)$/);
+    return m ? Math.max(mx, Number(m[1])) : mx;
+  }, 0);
+  return 'ORD-' + (maxNum + 1);
+}
+
 function submitLoomOrder(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
   const meters = Number(fd.get('meters'));
   const amount = Number(fd.get('amount'));
   const status = String(fd.get('status'));
-  const id = 'ORD-' + (411 + state.loomOrders.length - 3);
+  const id = nextOrderId();
   state.loomOrders.unshift({ id, customer: String(fd.get('customer')).trim(), meters, status, amount });
   state.monthlySeries[state.monthlySeries.length - 1].loomMeters += meters;
   if (status === 'Paid') {
     const today = new Date().toISOString().slice(0, 10);
     state.transactions.unshift({
-      id: 'TXN-' + (1013 + state.transactions.length),
+      id: nextTxId(),
       date: today,
       displayDate: formatShortDate(today),
       business: 'power-loom',
@@ -3126,6 +3205,7 @@ function submitLoomOrder(e) {
       method: 'Bank Transfer',
       type: 'income',
       amount,
+      isOrderSettlement: true,
       isUserAdded: true,
     });
   }
@@ -3141,7 +3221,7 @@ function markOrderPaid(id) {
   o.status = 'Paid';
   const today = new Date().toISOString().slice(0, 10);
   state.transactions.unshift({
-    id: 'TXN-' + (1013 + state.transactions.length),
+    id: nextTxId(),
     date: today,
     displayDate: formatShortDate(today),
     business: 'power-loom',
@@ -3150,6 +3230,7 @@ function markOrderPaid(id) {
     method: 'Bank Transfer',
     type: 'income',
     amount: o.amount,
+    isOrderSettlement: true,
     isUserAdded: true,
   });
   saveState(state);
@@ -3183,6 +3264,7 @@ function contributeGoal(id, amount) {
 }
 
 function resetDemoData() {
+  if (!confirm('Clear ALL saved records from this browser? This cannot be undone.')) return;
   const keepLang = state.lang;
   const keepDark = state.darkMode;
   state = createInitialState();
@@ -3231,17 +3313,24 @@ function render() {
 }
 
 window.addEventListener('hashchange', () => {
-  currentRoute = getRouteFromHash();
+  const raw = (window.location.hash || '').replace(/^#\/?/, '').trim();
+  const next = getRouteFromHash();
+  currentRoute = next;
+  if (raw && raw !== next) {
+    history.replaceState(null, '', '#' + next);
+  }
   mobileDrawerOpen = false;
   notifOpen = false;
   render();
+  window.scrollTo({ top: 0, behavior: 'auto' });
 });
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     closeModal();
-    if (notifOpen) {
+    if (notifOpen || mobileDrawerOpen) {
       notifOpen = false;
+      mobileDrawerOpen = false;
       render();
     }
   }

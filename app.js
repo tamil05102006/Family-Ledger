@@ -912,10 +912,15 @@ function renderDashboard() {
                           <td class="px-gutter-md py-3 text-body-md font-semibold text-right tabular-nums whitespace-nowrap ${
                             tx.type === 'income' ? 'text-primary-green dark:text-dark-primary' : 'text-expense-red dark:text-dark-error'
                           }">${formatINR(tx.type === 'income' ? tx.amount : -tx.amount, true)}</td>
-                          <td class="px-gutter-md py-3 text-right no-print">
-                            <button type="button" onclick="deleteTransaction('${tx.id}')" aria-label="Delete ${escapeHtml(tx.id)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer">
-                              <span class="material-symbols-outlined text-[18px]">delete</span>
-                            </button>
+                          <td class="px-gutter-md py-3 text-right whitespace-nowrap no-print">
+                            <div class="inline-flex items-center gap-0.5">
+                              <button type="button" onclick="editTransaction('${tx.id}')" aria-label="Edit ${escapeHtml(tx.id)}" title="Edit" class="p-1.5 rounded text-light-on-surface-variant hover:text-primary-green hover:bg-primary-container/50 cursor-pointer">
+                                <span class="material-symbols-outlined text-[18px]">edit</span>
+                              </button>
+                              <button type="button" onclick="deleteTransaction('${tx.id}')" aria-label="Delete ${escapeHtml(tx.id)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer">
+                                <span class="material-symbols-outlined text-[18px]">delete</span>
+                              </button>
+                            </div>
                           </td>
                         </tr>`
                       )
@@ -956,6 +961,9 @@ function renderDashboard() {
                         ? `<span class="text-[11px] font-semibold text-primary-green dark:text-dark-primary">Settled</span>`
                         : `<button type="button" onclick="settlePayment('${p.id}')" class="text-[11px] font-label px-2 py-0.5 rounded bg-primary-container text-on-primary-container hover:opacity-80 cursor-pointer">${t('mark_paid')}</button>`
                     }
+                    <button type="button" onclick="openPendingPaymentModal('${p.id}')" aria-label="Edit ${escapeHtml(p.party)}" title="Edit" class="p-1 rounded text-light-on-surface-variant hover:text-primary-green hover:bg-primary-container/50 cursor-pointer">
+                      <span class="material-symbols-outlined text-[16px]">edit</span>
+                    </button>
                     <button type="button" onclick="deletePendingPayment('${p.id}')" aria-label="Delete ${escapeHtml(p.party)}" title="Delete" class="p-1 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer">
                       <span class="material-symbols-outlined text-[16px]">delete</span>
                     </button>
@@ -1098,10 +1106,15 @@ function renderHome() {
                   <td class="px-gutter-md py-3 font-semibold text-right tabular-nums ${
                     tx.type === 'income' ? 'text-primary-green dark:text-dark-primary' : 'text-expense-red dark:text-dark-error'
                   }">${formatINR(tx.type === 'income' ? tx.amount : -tx.amount, true)}</td>
-                  <td class="px-gutter-md py-3 text-right no-print">
-                    <button type="button" onclick="deleteTransaction('${tx.id}')" aria-label="Delete ${escapeHtml(tx.id)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">delete</span>
-                    </button>
+                  <td class="px-gutter-md py-3 text-right whitespace-nowrap no-print">
+                    <div class="inline-flex items-center gap-0.5">
+                      <button type="button" onclick="editTransaction('${tx.id}')" aria-label="Edit ${escapeHtml(tx.id)}" title="Edit" class="p-1.5 rounded text-light-on-surface-variant hover:text-primary-green hover:bg-primary-container/50 cursor-pointer">
+                        <span class="material-symbols-outlined text-[18px]">edit</span>
+                      </button>
+                      <button type="button" onclick="deleteTransaction('${tx.id}')" aria-label="Delete ${escapeHtml(tx.id)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </div>
                   </td>
                 </tr>`
               )
@@ -1237,10 +1250,15 @@ function renderAnimals() {
                   <td class="px-gutter-md py-3 tabular-nums">${a.dailyMilk} L</td>
                   <td class="px-gutter-md py-3 tabular-nums">${a.salesQty} L</td>
                   <td class="px-gutter-md py-3 text-primary-green dark:text-dark-primary font-semibold text-right tabular-nums">₹${a.pricePerLitre} / L</td>
-                  <td class="px-gutter-md py-3 text-right no-print">
-                    <button type="button" onclick="deleteAnimal('${a.id}')" aria-label="Delete ${escapeHtml(a.group)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">delete</span>
-                    </button>
+                  <td class="px-gutter-md py-3 text-right whitespace-nowrap no-print">
+                    <div class="inline-flex items-center gap-0.5">
+                      <button type="button" onclick="openAnimalModal('${a.id}')" aria-label="Edit ${escapeHtml(a.group)}" title="Edit" class="p-1.5 rounded text-light-on-surface-variant hover:text-primary-green hover:bg-primary-container/50 cursor-pointer">
+                        <span class="material-symbols-outlined text-[18px]">edit</span>
+                      </button>
+                      <button type="button" onclick="deleteAnimal('${a.id}')" aria-label="Delete ${escapeHtml(a.group)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </div>
                   </td>
                 </tr>`
               )
@@ -1278,8 +1296,11 @@ function renderAnimals() {
               <td class="px-gutter-md py-3 tabular-nums">${tx.litres ? `${tx.litres} L` : tx.quantity ? `${tx.quantity}` : '—'}</td>
               <td class="px-gutter-md py-3">${escapeHtml(tx.method)}</td>
               <td class="px-gutter-md py-3 font-semibold text-right tabular-nums ${tx.type === 'income' ? 'text-primary-green dark:text-dark-primary' : 'text-expense-red dark:text-dark-error'}">${formatINR(tx.type === 'income' ? tx.amount : -tx.amount, true)}</td>
-              <td class="px-gutter-md py-3 text-right no-print">
-                <button type="button" onclick="deleteTransaction('${tx.id}')" aria-label="Delete ${escapeHtml(tx.id)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              <td class="px-gutter-md py-3 text-right whitespace-nowrap no-print">
+                <div class="inline-flex items-center gap-0.5">
+                  <button type="button" onclick="editTransaction('${tx.id}')" aria-label="Edit ${escapeHtml(tx.id)}" title="Edit" class="p-1.5 rounded text-light-on-surface-variant hover:text-primary-green hover:bg-primary-container/50 cursor-pointer"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+                  <button type="button" onclick="deleteTransaction('${tx.id}')" aria-label="Delete ${escapeHtml(tx.id)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                </div>
               </td>
             </tr>`).join('') : `<tr><td colspan="8" class="px-gutter-md py-8 text-center text-light-on-surface-variant dark:text-dark-on-surface-variant">No income or expense entries yet. Click <strong>Add Income</strong> or <strong>Add Expense</strong>.</td></tr>`}
           </tbody>
@@ -1402,10 +1423,15 @@ function renderAgriculture() {
                     }">${escapeHtml(c.status)}</button>
                   </td>
                   <td class="px-gutter-md py-3 font-semibold text-primary-green dark:text-dark-primary text-right tabular-nums">${formatINR(c.profit, true)}</td>
-                  <td class="px-gutter-md py-3 text-right no-print">
-                    <button type="button" onclick="deleteCrop('${c.id}')" aria-label="Delete ${escapeHtml(c.name)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">delete</span>
-                    </button>
+                  <td class="px-gutter-md py-3 text-right whitespace-nowrap no-print">
+                    <div class="inline-flex items-center gap-0.5">
+                      <button type="button" onclick="openCropModal('${c.id}')" aria-label="Edit ${escapeHtml(c.name)}" title="Edit" class="p-1.5 rounded text-light-on-surface-variant hover:text-primary-green hover:bg-primary-container/50 cursor-pointer">
+                        <span class="material-symbols-outlined text-[18px]">edit</span>
+                      </button>
+                      <button type="button" onclick="deleteCrop('${c.id}')" aria-label="Delete ${escapeHtml(c.name)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </div>
                   </td>
                 </tr>`
               )
@@ -1443,8 +1469,11 @@ function renderAgriculture() {
               <td class="px-gutter-md py-3 tabular-nums">${tx.unitPrice ? formatINR(tx.unitPrice) : '—'}</td>
               <td class="px-gutter-md py-3">${escapeHtml(tx.method)}</td>
               <td class="px-gutter-md py-3 font-semibold text-right tabular-nums ${tx.type === 'income' ? 'text-primary-green dark:text-dark-primary' : 'text-expense-red dark:text-dark-error'}">${formatINR(tx.type === 'income' ? tx.amount : -tx.amount, true)}</td>
-              <td class="px-gutter-md py-3 text-right no-print">
-                <button type="button" onclick="deleteTransaction('${tx.id}')" aria-label="Delete ${escapeHtml(tx.id)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              <td class="px-gutter-md py-3 text-right whitespace-nowrap no-print">
+                <div class="inline-flex items-center gap-0.5">
+                  <button type="button" onclick="editTransaction('${tx.id}')" aria-label="Edit ${escapeHtml(tx.id)}" title="Edit" class="p-1.5 rounded text-light-on-surface-variant hover:text-primary-green hover:bg-primary-container/50 cursor-pointer"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+                  <button type="button" onclick="deleteTransaction('${tx.id}')" aria-label="Delete ${escapeHtml(tx.id)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                </div>
               </td>
             </tr>`).join('') : `<tr><td colspan="8" class="px-gutter-md py-8 text-center text-light-on-surface-variant dark:text-dark-on-surface-variant">No agriculture income or expense entries yet. Click <strong>Add Income</strong> or <strong>Add Expense</strong>.</td></tr>`}
           </tbody>
@@ -1580,6 +1609,9 @@ function renderPowerLoom() {
                           ? `<button type="button" onclick="markOrderPaid('${o.id}')" class="text-label-sm font-label px-2.5 py-1 rounded bg-primary-container text-on-primary-container hover:opacity-80 cursor-pointer">${t('mark_paid')}</button>`
                           : ''
                       }
+                      <button type="button" onclick="openLoomModal('${o.id}')" aria-label="Edit ${escapeHtml(o.id)}" title="Edit" class="p-1.5 rounded text-light-on-surface-variant hover:text-primary-green hover:bg-primary-container/50 cursor-pointer">
+                        <span class="material-symbols-outlined text-[18px]">edit</span>
+                      </button>
                       <button type="button" onclick="deleteLoomOrder('${o.id}')" aria-label="Delete ${escapeHtml(o.id)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer">
                         <span class="material-symbols-outlined text-[18px]">delete</span>
                       </button>
@@ -1630,8 +1662,11 @@ function renderPowerLoom() {
                 <td class="px-gutter-md py-3 tabular-nums">${tx.unitPrice ? formatINR(tx.unitPrice) : '—'}</td>
                 <td class="px-gutter-md py-3">${escapeHtml(tx.method)}</td>
                 <td class="px-gutter-md py-3 font-semibold text-right tabular-nums ${tx.type === 'income' ? 'text-primary-green dark:text-dark-primary' : 'text-expense-red dark:text-dark-error'}">${formatINR(tx.type === 'income' ? tx.amount : -tx.amount, true)}</td>
-                <td class="px-gutter-md py-3 text-right no-print">
-                  <button type="button" onclick="deleteTransaction('${tx.id}')" aria-label="Delete ${escapeHtml(tx.id)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                <td class="px-gutter-md py-3 text-right whitespace-nowrap no-print">
+                  <div class="inline-flex items-center gap-0.5">
+                    <button type="button" onclick="editTransaction('${tx.id}')" aria-label="Edit ${escapeHtml(tx.id)}" title="Edit" class="p-1.5 rounded text-light-on-surface-variant hover:text-primary-green hover:bg-primary-container/50 cursor-pointer"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+                    <button type="button" onclick="deleteTransaction('${tx.id}')" aria-label="Delete ${escapeHtml(tx.id)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                  </div>
                 </td>
               </tr>`;
             }).join('') : `<tr><td colspan="9" class="px-gutter-md py-8 text-center text-light-on-surface-variant dark:text-dark-on-surface-variant">No power loom entries yet. Click <strong>Add Income</strong>, <strong>Add Expense</strong>, or <strong>Add Salary</strong>.</td></tr>`}
@@ -1660,7 +1695,7 @@ function renderHistory() {
     <div class="flex flex-wrap items-center justify-between gap-gutter-md">
       <div>
         <h1 class="font-headline text-headline-lg">${t('nav_history')}</h1>
-        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Filter, search, delete, or export every family ledger entry</p>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Filter, search, edit, delete, or export every family ledger entry</p>
       </div>
       <div class="flex flex-wrap items-center gap-gutter-sm no-print">
         <button type="button" onclick="openTxModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">
@@ -1730,10 +1765,15 @@ function renderHistory() {
                         <td class="px-gutter-md py-3 font-semibold text-right tabular-nums whitespace-nowrap ${
                           tx.type === 'income' ? 'text-primary-green dark:text-dark-primary' : 'text-expense-red dark:text-dark-error'
                         }">${formatINR(tx.type === 'income' ? tx.amount : -tx.amount, true)}</td>
-                        <td class="px-gutter-md py-3 text-right no-print">
-                          <button type="button" onclick="deleteTransaction('${tx.id}')" aria-label="Delete ${escapeHtml(tx.id)}" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer">
-                            <span class="material-symbols-outlined text-[18px]">delete</span>
-                          </button>
+                        <td class="px-gutter-md py-3 text-right whitespace-nowrap no-print">
+                          <div class="inline-flex items-center gap-0.5">
+                            <button type="button" onclick="editTransaction('${tx.id}')" aria-label="Edit ${escapeHtml(tx.id)}" title="Edit" class="p-1.5 rounded text-light-on-surface-variant hover:text-primary-green hover:bg-primary-container/50 cursor-pointer">
+                              <span class="material-symbols-outlined text-[18px]">edit</span>
+                            </button>
+                            <button type="button" onclick="deleteTransaction('${tx.id}')" aria-label="Delete ${escapeHtml(tx.id)}" title="Delete" class="p-1.5 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer">
+                              <span class="material-symbols-outlined text-[18px]">delete</span>
+                            </button>
+                          </div>
                         </td>
                       </tr>`
                     )
@@ -1842,6 +1882,9 @@ function renderSavings() {
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">${pct}%</span>
+                <button type="button" onclick="openGoalModal('${g.id}')" aria-label="Edit ${escapeHtml(g.name)}" title="Edit" class="p-1 rounded text-light-on-surface-variant hover:text-primary-green hover:bg-primary-container/50 cursor-pointer no-print">
+                  <span class="material-symbols-outlined text-[18px]">edit</span>
+                </button>
                 <button type="button" onclick="deleteGoal('${g.id}')" aria-label="Delete ${escapeHtml(g.name)}" title="Delete" class="p-1 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer no-print">
                   <span class="material-symbols-outlined text-[18px]">delete</span>
                 </button>
@@ -1894,9 +1937,14 @@ function renderMembers() {
                 <h2 class="font-title text-title-md truncate">${escapeHtml(mb.name)}</h2>
                 <p class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@${escapeHtml(mb.handle)}</p>
               </div>
-              <button type="button" onclick="deleteMember('${escapeHtml(mb.handle)}')" aria-label="Delete ${escapeHtml(mb.name)}" title="Delete" class="p-1 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer no-print">
-                <span class="material-symbols-outlined text-[18px]">delete</span>
-              </button>
+              <div class="inline-flex items-center gap-0.5 shrink-0 no-print">
+                <button type="button" onclick="openMemberModal('${escapeHtml(mb.handle)}')" aria-label="Edit ${escapeHtml(mb.name)}" title="Edit" class="p-1 rounded text-light-on-surface-variant hover:text-primary-green hover:bg-primary-container/50 cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">edit</span>
+                </button>
+                <button type="button" onclick="deleteMember('${escapeHtml(mb.handle)}')" aria-label="Delete ${escapeHtml(mb.name)}" title="Delete" class="p-1 rounded text-light-on-surface-variant hover:text-expense-red hover:bg-expense-container/50 cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+              </div>
             </div>
             <div class="flex flex-col gap-1.5 text-body-md border-t border-light-outline-variant dark:border-dark-outline-variant pt-3">
               <div class="flex justify-between"><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Role</span><span class="font-semibold">${escapeHtml(mb.role)}</span></div>
@@ -1986,16 +2034,21 @@ function closeModal() {
   }
 }
 
-function openTxModal(defaults = {}) {
-  const biz = defaults.business || 'home';
-  const type = defaults.type || 'expense';
-  const cat = defaults.category || '';
-  const desc = defaults.description || '';
-  const today = new Date().toISOString().slice(0, 10);
+function openTxModal(defaults = {}, editId = null) {
+  const existing = editId ? state.transactions.find((x) => x.id === editId) : null;
+  const src = existing || defaults;
+  const biz = src.business || 'home';
+  const type = src.type || 'expense';
+  const cat = src.category || '';
+  const desc = src.description || '';
+  const amountVal = existing ? existing.amount : '';
+  const dateVal = existing ? existing.date : new Date().toISOString().slice(0, 10);
+  const methodVal = existing ? existing.method : 'UPI';
 
   openModal(
-    t('btn_add_tx'),
+    existing ? `Edit Transaction (${existing.id})` : t('btn_add_tx'),
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitTx(event)">
+      <input type="hidden" name="editId" value="${escapeHtml(existing ? existing.id : '')}">
       <div class="grid grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Type</span>
@@ -2017,11 +2070,11 @@ function openTxModal(defaults = {}) {
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Amount (₹)</span>
-          <input name="amount" type="number" min="1" step="1" required placeholder="2500" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="amount" type="number" min="0.01" step="0.01" required value="${escapeHtml(amountVal)}" placeholder="2500" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Date</span>
-          <input name="date" type="date" value="${today}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="date" type="date" value="${escapeHtml(dateVal)}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
       </div>
       <div class="grid grid-cols-2 gap-gutter-sm">
@@ -2032,9 +2085,9 @@ function openTxModal(defaults = {}) {
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Payment Method</span>
           <select name="method" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
-            <option value="UPI">UPI</option>
-            <option value="Cash">Cash</option>
-            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="UPI" ${methodVal === 'UPI' ? 'selected' : ''}>UPI</option>
+            <option value="Cash" ${methodVal === 'Cash' ? 'selected' : ''}>Cash</option>
+            <option value="Bank Transfer" ${methodVal === 'Bank Transfer' ? 'selected' : ''}>Bank Transfer</option>
           </select>
         </label>
       </div>
@@ -2044,7 +2097,7 @@ function openTxModal(defaults = {}) {
       </label>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
-        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">Save Entry</button>
+        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">${existing ? 'Update Entry' : 'Save Entry'}</button>
       </div>
     </form>`
   );
@@ -2100,131 +2153,206 @@ function applyVoicePhrase(business, type, category, amount, description) {
   if (amtInput) amtInput.value = amount;
 }
 
-function openAnimalModal() {
+function openAnimalModal(editId = null) {
+  const existing = editId ? state.animals.find((x) => x.id === editId) : null;
   openModal(
-    t('btn_add_animal'),
+    existing ? `Edit Animal (${existing.group})` : t('btn_add_animal'),
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitAnimal(event)">
-      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Batch / Group Name</span><input name="group" required placeholder="e.g. Cows Batch A" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+      <input type="hidden" name="editId" value="${escapeHtml(existing ? existing.id : '')}">
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Batch / Group Name</span><input name="group" required value="${escapeHtml(existing ? existing.group : '')}" placeholder="e.g. Cows Batch A" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Type</span><select name="type" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Cow">Cow</option><option value="Goat">Goat</option></select></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Quantity</span><input name="qty" type="number" min="1" required placeholder="e.g. 2" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Type</span><select name="type" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Cow" ${existing && existing.type === 'Cow' ? 'selected' : ''}>Cow</option><option value="Goat" ${existing && existing.type === 'Goat' ? 'selected' : ''}>Goat</option></select></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Quantity</span><input name="qty" type="number" min="1" required value="${escapeHtml(existing ? existing.qty : '')}" placeholder="e.g. 2" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Daily Milk (L)</span><input name="dailyMilk" type="number" min="0" required placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Sales Qty (L)</span><input name="salesQty" type="number" min="0" required placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Price / L (₹)</span><input name="price" type="number" min="0" required placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Daily Milk (L)</span><input name="dailyMilk" type="number" min="0" required value="${escapeHtml(existing ? existing.dailyMilk : '')}" placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Sales Qty (L)</span><input name="salesQty" type="number" min="0" required value="${escapeHtml(existing ? existing.salesQty : '')}" placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Price / L (₹)</span><input name="price" type="number" min="0" required value="${escapeHtml(existing ? existing.pricePerLitre : '')}" placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
-        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">Save Animal</button>
+        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">${existing ? 'Update Animal' : 'Save Animal'}</button>
       </div>
     </form>`
   );
 }
 
-function openCropModal() {
+function openCropModal(editId = null) {
+  const existing = editId ? state.crops.find((x) => x.id === editId) : null;
+  const landBase = existing ? String(existing.land || '').replace(/\s*\([^)]*\)\s*$/, '').trim() : '';
   openModal(
-    t('btn_add_crop'),
+    existing ? `Edit Crop (${existing.name})` : t('btn_add_crop'),
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitCrop(event)">
+      <input type="hidden" name="editId" value="${escapeHtml(existing ? existing.id : '')}">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Crop Name</span><input name="name" required placeholder="e.g. Paddy" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Season</span><select name="season" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Samba">Samba</option><option value="Kuruvai">Kuruvai</option><option value="Annual">Annual</option></select></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Crop Name</span><input name="name" required value="${escapeHtml(existing ? existing.name : '')}" placeholder="e.g. Paddy" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Season</span><select name="season" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Samba" ${existing && existing.season === 'Samba' ? 'selected' : ''}>Samba</option><option value="Kuruvai" ${existing && existing.season === 'Kuruvai' ? 'selected' : ''}>Kuruvai</option><option value="Annual" ${existing && existing.season === 'Annual' ? 'selected' : ''}>Annual</option></select></label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Land Plot</span><input name="land" required placeholder="Plot name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Acres</span><input name="acres" type="number" step="0.5" min="0.5" required placeholder="e.g. 2.0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Land Plot</span><input name="land" required value="${escapeHtml(landBase)}" placeholder="Plot name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Acres</span><input name="acres" type="number" step="0.5" min="0.5" required value="${escapeHtml(existing ? existing.acres : '')}" placeholder="e.g. 2.0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Production (Tons)</span><input name="production" type="number" step="0.1" min="0" required placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Est. Profit (₹)</span><input name="profit" type="number" min="0" required placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Production (Tons)</span><input name="production" type="number" step="0.1" min="0" required value="${escapeHtml(existing ? existing.production : '')}" placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Est. Profit (₹)</span><input name="profit" type="number" min="0" required value="${escapeHtml(existing ? existing.profit : '')}" placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Status</span><select name="status" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Growing" ${!existing || existing.status === 'Growing' ? 'selected' : ''}>Growing</option><option value="Harvested" ${existing && existing.status === 'Harvested' ? 'selected' : ''}>Harvested</option></select></label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
-        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">Save Crop</button>
+        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">${existing ? 'Update Crop' : 'Save Crop'}</button>
       </div>
     </form>`
   );
 }
 
-function openLoomModal() {
+function openLoomModal(editId = null) {
+  const existing = editId ? state.loomOrders.find((x) => x.id === editId) : null;
   openModal(
-    'Add Customer Order',
+    existing ? `Edit Order (${existing.id})` : 'Add Customer Order',
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitLoomOrder(event)">
-      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Customer Name</span><input name="customer" required placeholder="Enter customer name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+      <input type="hidden" name="editId" value="${escapeHtml(existing ? existing.id : '')}">
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Customer Name</span><input name="customer" required value="${escapeHtml(existing ? existing.customer : '')}" placeholder="Enter customer name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Cloth (m)</span><input name="meters" type="number" min="1" required placeholder="e.g. 500" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Amount (₹)</span><input name="amount" type="number" min="1" required placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Status</span><select name="status" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Pending">Pending</option><option value="Paid">Paid</option></select></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Cloth (m)</span><input name="meters" type="number" min="1" required value="${escapeHtml(existing ? existing.meters : '')}" placeholder="e.g. 500" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Amount (₹)</span><input name="amount" type="number" min="1" required value="${escapeHtml(existing ? existing.amount : '')}" placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Status</span><select name="status" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Pending" ${!existing || existing.status === 'Pending' ? 'selected' : ''}>Pending</option><option value="Paid" ${existing && existing.status === 'Paid' ? 'selected' : ''}>Paid</option></select></label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
-        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">Save Order</button>
+        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">${existing ? 'Update Order' : 'Save Order'}</button>
       </div>
     </form>`
   );
 }
 
-function openGoalModal() {
+function openGoalModal(editId = null) {
+  const existing = editId ? state.savingsGoals.find((x) => x.id === editId) : null;
   openModal(
-    'New Savings Goal',
+    existing ? `Edit Goal (${existing.name})` : 'New Savings Goal',
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitGoal(event)">
-      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Goal Name</span><input name="name" required placeholder="Enter goal name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+      <input type="hidden" name="editId" value="${escapeHtml(existing ? existing.id : '')}">
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Goal Name</span><input name="name" required value="${escapeHtml(existing ? existing.name : '')}" placeholder="Enter goal name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Target (₹)</span><input name="target" type="number" min="100" required placeholder="e.g. 50000" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Saved (₹)</span><input name="saved" type="number" min="0" required placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Target Date</span><input name="due" type="month" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Target (₹)</span><input name="target" type="number" min="100" required value="${escapeHtml(existing ? existing.target : '')}" placeholder="e.g. 50000" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Saved (₹)</span><input name="saved" type="number" min="0" required value="${escapeHtml(existing ? existing.saved : '')}" placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Target Date</span><input name="due" type="month" required value="${escapeHtml(existing ? existing.due : '')}" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
-        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">Create Goal</button>
+        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">${existing ? 'Update Goal' : 'Create Goal'}</button>
       </div>
     </form>`
   );
 }
 
-function openMemberModal() {
+function openMemberModal(editHandle = null) {
+  const existing = editHandle ? state.members.find((x) => x.handle === editHandle) : null;
   openModal(
-    'Add Family Member',
+    existing ? `Edit Member (${existing.name})` : 'Add Family Member',
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitMember(event)">
+      <input type="hidden" name="editHandle" value="${escapeHtml(existing ? existing.handle : '')}">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Full Name</span><input name="name" required placeholder="Enter full name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Username / Handle</span><input name="handle" required placeholder="e.g. member1" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Full Name</span><input name="name" required value="${escapeHtml(existing ? existing.name : '')}" placeholder="Enter full name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Username / Handle</span><input name="handle" required value="${escapeHtml(existing ? existing.handle : '')}" placeholder="e.g. member1" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Role</span><select name="role" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Family Member">Family Member</option><option value="Admin">Admin</option><option value="Viewer">Viewer</option></select></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Access</span><select name="access" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Editor">Editor</option><option value="Full Access">Full Access</option><option value="Viewer">Viewer</option></select></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Role</span><select name="role" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Family Member" ${!existing || existing.role === 'Family Member' ? 'selected' : ''}>Family Member</option><option value="Admin" ${existing && existing.role === 'Admin' ? 'selected' : ''}>Admin</option><option value="Viewer" ${existing && existing.role === 'Viewer' ? 'selected' : ''}>Viewer</option></select></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Access</span><select name="access" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="Editor" ${!existing || existing.access === 'Editor' ? 'selected' : ''}>Editor</option><option value="Full Access" ${existing && existing.access === 'Full Access' ? 'selected' : ''}>Full Access</option><option value="Viewer" ${existing && existing.access === 'Viewer' ? 'selected' : ''}>Viewer</option></select></label>
       </div>
-      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Ledgers</span><input name="ventures" required placeholder="e.g. Home, Animals, Agriculture, Power Loom" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Ledgers</span><input name="ventures" required value="${escapeHtml(existing ? existing.ventures : '')}" placeholder="e.g. Home, Animals, Agriculture, Power Loom" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
-        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">Add Member</button>
+        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">${existing ? 'Update Member' : 'Add Member'}</button>
       </div>
     </form>`
   );
+}
+
+function openPendingPaymentModal(editId = null) {
+  const existing = editId ? state.pendingPayments.find((x) => x.id === editId) : null;
+  openModal(
+    existing ? `Edit Pending Payment (${existing.party})` : 'Add Pending Payment',
+    `<form class="flex flex-col gap-gutter-md" onsubmit="submitPendingPayment(event)">
+      <input type="hidden" name="editId" value="${escapeHtml(existing ? existing.id : '')}">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Party Name</span><input name="party" required value="${escapeHtml(existing ? existing.party : '')}" placeholder="Customer or supplier" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Business</span><select name="business" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="home" ${existing && existing.business === 'home' ? 'selected' : ''}>Home</option><option value="animals" ${existing && existing.business === 'animals' ? 'selected' : ''}>Animals</option><option value="agriculture" ${existing && existing.business === 'agriculture' ? 'selected' : ''}>Agriculture</option><option value="power-loom" ${existing && existing.business === 'power-loom' ? 'selected' : ''}>Power Loom</option></select></label>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Type</span><select name="type" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="receivable" ${!existing || existing.type === 'receivable' ? 'selected' : ''}>Receivable</option><option value="payable" ${existing && existing.type === 'payable' ? 'selected' : ''}>Payable</option></select></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Amount (₹)</span><input name="amount" type="number" step="0.01" min="1" required value="${escapeHtml(existing ? existing.amount : '')}" placeholder="0" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Status</span><select name="paid" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"><option value="false" ${!existing || !existing.paid ? 'selected' : ''}>Due</option><option value="true" ${existing && existing.paid ? 'selected' : ''}>Settled</option></select></label>
+      </div>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm">Note</span><input name="note" required value="${escapeHtml(existing ? existing.note : '')}" placeholder="e.g. Due 30 Dec" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md"></label>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
+        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">${existing ? 'Update Payment' : 'Save Payment'}</button>
+      </div>
+    </form>`
+  );
+}
+
+function submitPendingPayment(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const editId = String(fd.get('editId') || '').trim();
+  const payload = {
+    party: String(fd.get('party')).trim(),
+    business: String(fd.get('business')),
+    type: String(fd.get('type')),
+    amount: Math.max(1, Number(fd.get('amount'))),
+    paid: String(fd.get('paid')) === 'true',
+    note: String(fd.get('note')).trim(),
+  };
+  if (editId) {
+    const existing = state.pendingPayments.find((x) => x.id === editId);
+    if (existing) Object.assign(existing, payload);
+    showToast(`Updated ${payload.party}`);
+  } else {
+    state.pendingPayments.unshift({ id: nextId(state.pendingPayments, 'PAY-'), ...payload });
+    showToast(`Added ${payload.party}`);
+  }
+  saveState(state);
+  closeModal();
+  render();
 }
 
 function submitMember(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
+  const editHandle = String(fd.get('editHandle') || '').trim();
   const name = String(fd.get('name')).trim();
   const handle = String(fd.get('handle')).trim().toLowerCase().replace(/\s+/g, '.');
-  if (state.members.some((m) => m.handle === handle)) {
+  if (state.members.some((m) => m.handle === handle && m.handle !== editHandle)) {
     showToast('Member handle already exists', 'error');
     return;
   }
   const initials = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'FM';
-  state.members.push({
-    name,
-    handle,
-    role: String(fd.get('role')),
-    access: String(fd.get('access')),
-    ventures: String(fd.get('ventures')).trim(),
-    initials,
-    avatar: '',
-  });
+  if (editHandle) {
+    const existing = state.members.find((m) => m.handle === editHandle);
+    if (existing) {
+      existing.name = name;
+      existing.handle = handle;
+      existing.role = String(fd.get('role'));
+      existing.access = String(fd.get('access'));
+      existing.ventures = String(fd.get('ventures')).trim();
+      existing.initials = initials;
+    }
+    showToast(`Updated ${name}`);
+  } else {
+    state.members.push({
+      name,
+      handle,
+      role: String(fd.get('role')),
+      access: String(fd.get('access')),
+      ventures: String(fd.get('ventures')).trim(),
+      initials,
+      avatar: '',
+    });
+    showToast(`Added ${name}`);
+  }
   saveState(state);
   closeModal();
-  showToast(`Added ${name}`);
   render();
 }
 
@@ -2372,25 +2500,77 @@ function handleExport() {
 function submitTx(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
-  const amount = Math.max(1, Number(fd.get('amount')));
+  const editId = String(fd.get('editId') || '').trim();
+  const amount = Math.max(0.01, Number(fd.get('amount')));
   const date = String(fd.get('date'));
-  const tx = {
-    id: 'TXN-' + (1013 + state.transactions.length),
-    date,
-    displayDate: formatShortDate(date),
-    business: String(fd.get('business')),
-    category: String(fd.get('category')).trim(),
-    description: String(fd.get('description')).trim(),
-    method: String(fd.get('method')),
-    type: String(fd.get('type')),
-    amount,
-    isUserAdded: true,
-  };
-  state.transactions.unshift(tx);
+  const business = String(fd.get('business'));
+  const category = String(fd.get('category')).trim();
+  const description = String(fd.get('description')).trim();
+  const method = String(fd.get('method'));
+  const type = String(fd.get('type'));
+  if (editId) {
+    const existing = state.transactions.find((x) => x.id === editId);
+    if (existing) {
+      existing.date = date;
+      existing.displayDate = formatShortDate(date);
+      existing.business = business;
+      existing.category = category;
+      existing.description = description;
+      existing.method = method;
+      existing.type = type;
+      existing.amount = amount;
+      showToast(`Updated ${existing.id} (${formatINR(amount)})`);
+    }
+  } else {
+    const tx = {
+      id: nextTxId(),
+      date,
+      displayDate: formatShortDate(date),
+      business,
+      category,
+      description,
+      method,
+      type,
+      amount,
+      isUserAdded: true,
+    };
+    state.transactions.unshift(tx);
+    showToast(`Saved ${tx.type === 'income' ? '+' : '-'}${formatINR(tx.amount)} (${businessLabel(tx.business)})`);
+  }
   saveState(state);
   closeModal();
-  showToast(`Saved ${tx.type === 'income' ? '+' : '-'}${formatINR(tx.amount)} (${businessLabel(tx.business)})`);
   render();
+}
+
+function editTransaction(id) {
+  const tx = state.transactions.find((x) => x.id === id);
+  if (!tx) return;
+  if (tx.business === 'animals') {
+    if (tx.type === 'income' && (tx.animal || tx.category === 'Milk' || tx.category === 'Sale')) {
+      return openAnimalIncomeModal(tx.id);
+    }
+    if (tx.type === 'expense' && (tx.animal || tx.category === 'Food' || tx.category === 'Medical' || tx.category === 'Purchase')) {
+      return openAnimalExpenseModal(tx.id);
+    }
+  } else if (tx.business === 'agriculture') {
+    if (tx.type === 'income' && (tx.cropName || tx.quantity != null)) {
+      return openAgriIncomeModal(tx.id);
+    }
+    if (tx.type === 'expense' && (tx.quantity != null || tx.unitPrice != null)) {
+      return openAgriExpenseModal(tx.id);
+    }
+  } else if (tx.business === 'power-loom') {
+    if (tx.isSalary || tx.category === 'Salary') {
+      return openLoomSalaryModal(tx.id);
+    }
+    if (tx.type === 'income' && !tx.isOrderSettlement && (tx.loomNo || tx.quantity != null)) {
+      return openLoomIncomeModal(tx.id);
+    }
+    if (tx.type === 'expense' && (tx.quantity != null || tx.unitPrice != null)) {
+      return openLoomExpenseModal(tx.id);
+    }
+  }
+  return openTxModal({}, tx.id);
 }
 
 function deleteTransaction(id) {
@@ -2468,7 +2648,7 @@ function settlePayment(id) {
   p.paid = true;
   const today = new Date().toISOString().slice(0, 10);
   state.transactions.unshift({
-    id: 'TXN-' + (1013 + state.transactions.length),
+    id: nextTxId(),
     date: today,
     displayDate: formatShortDate(today),
     business: p.business,
@@ -2485,12 +2665,16 @@ function settlePayment(id) {
 }
 
 /* ==================== SPECIALIZED MODULE MODALS ==================== */
-function nextTxId() {
-  const maxNum = state.transactions.reduce((mx, tx) => {
-    const m = String(tx.id || '').match(/(\d+)$/);
+function nextId(list, prefix, start = 1) {
+  const maxNum = list.reduce((mx, item) => {
+    const m = String(item.id || '').match(/(\d+)$/);
     return m ? Math.max(mx, Number(m[1])) : mx;
-  }, 1000);
-  return 'TXN-' + (maxNum + 1);
+  }, start - 1);
+  return prefix + (maxNum + 1);
+}
+
+function nextTxId() {
+  return nextId(state.transactions, 'TXN-', 1001);
 }
 
 function autoCalcAmount(formEl, qtyField = 'quantity') {
@@ -2503,70 +2687,75 @@ function autoCalcAmount(formEl, qtyField = 'quantity') {
   }
 }
 
-function animalOptionsHtml() {
+function animalOptionsHtml(selected = '') {
   const base = ['Cow', 'Goat'];
   const custom = state.animals.map((a) => a.group).filter(Boolean);
-  const unique = [...new Set([...base, ...custom])];
-  return unique.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+  const list = selected ? [...base, ...custom, selected] : [...base, ...custom];
+  const unique = [...new Set(list)];
+  return unique.map((v) => `<option value="${escapeHtml(v)}" ${v === selected ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('');
 }
 
-function openAnimalIncomeModal() {
-  const today = new Date().toISOString().slice(0, 10);
+function openAnimalIncomeModal(editId = null) {
+  const existing = editId ? state.transactions.find((x) => x.id === editId) : null;
+  const today = existing ? existing.date : new Date().toISOString().slice(0, 10);
+  const cat = existing ? existing.category : 'Milk';
+  const method = existing ? existing.method : 'Cash';
   openModal(
-    'Animals — Add Income',
+    existing ? `Animals — Edit Income (${existing.id})` : 'Animals — Add Income',
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitAnimalIncome(event)">
+      <input type="hidden" name="editId" value="${escapeHtml(existing ? existing.id : '')}">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Select Animal</span>
           <select name="animal" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
-            ${animalOptionsHtml()}
+            ${animalOptionsHtml(existing ? existing.animal : '')}
           </select>
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Category</span>
           <select name="category" id="animal-inc-cat" onchange="toggleAnimalIncomeFields()" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
-            <option value="Milk">Milk</option>
-            <option value="Sale">Sale</option>
+            <option value="Milk" ${cat === 'Milk' ? 'selected' : ''}>Milk</option>
+            <option value="Sale" ${cat === 'Sale' ? 'selected' : ''}>Sale</option>
           </select>
         </label>
       </div>
-      <div id="animal-milk-row" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+      <div id="animal-milk-row" ${cat !== 'Milk' ? 'hidden' : ''} class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Litres (L)</span>
-          <input name="litres" type="number" step="0.1" min="0.1" placeholder="e.g. 20" oninput="autoCalcAmount(this.form,'litres')" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="litres" type="number" step="0.1" min="0.1" value="${escapeHtml(existing && existing.litres != null ? existing.litres : '')}" placeholder="e.g. 20" oninput="autoCalcAmount(this.form,'litres')" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Price / Litre (₹)</span>
-          <input name="unitPrice" type="number" step="0.1" min="0" placeholder="Optional" oninput="autoCalcAmount(this.form,'litres')" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="unitPrice" type="number" step="0.1" min="0" value="${escapeHtml(existing && existing.unitPrice != null ? existing.unitPrice : '')}" placeholder="Optional" oninput="autoCalcAmount(this.form,'litres')" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Amount (₹)</span>
-          <input name="amount" type="number" step="0.01" min="1" required placeholder="Enter amount" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="amount" type="number" step="0.01" min="1" required value="${escapeHtml(existing ? existing.amount : '')}" placeholder="Enter amount" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Date</span>
-          <input name="date" type="date" value="${today}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="date" type="date" value="${escapeHtml(today)}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Payment Method</span>
           <select name="method" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
-            <option value="Cash">Cash</option>
-            <option value="UPI">UPI</option>
-            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Cash" ${method === 'Cash' ? 'selected' : ''}>Cash</option>
+            <option value="UPI" ${method === 'UPI' ? 'selected' : ''}>UPI</option>
+            <option value="Bank Transfer" ${method === 'Bank Transfer' ? 'selected' : ''}>Bank Transfer</option>
           </select>
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Notes (Optional)</span>
-          <input name="notes" type="text" placeholder="Optional note" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="notes" type="text" value="${escapeHtml(existing ? existing.description : '')}" placeholder="Optional note" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
-        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">Save Income</button>
+        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">${existing ? 'Update Income' : 'Save Income'}</button>
       </div>
     </form>`
   );
@@ -2581,6 +2770,7 @@ function toggleAnimalIncomeFields() {
 function submitAnimalIncome(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
+  const editId = String(fd.get('editId') || '').trim();
   const animal = String(fd.get('animal'));
   const category = String(fd.get('category'));
   const litres = category === 'Milk' && fd.get('litres') ? Number(fd.get('litres')) : null;
@@ -2589,86 +2779,109 @@ function submitAnimalIncome(e) {
   const date = String(fd.get('date'));
   const notes = String(fd.get('notes') || '').trim();
   const desc = notes || (category === 'Milk' ? `${animal} Milk${litres ? ` (${litres} L)` : ''}` : `${animal} Sale`);
-  state.transactions.unshift({
-    id: nextTxId(),
-    date,
-    displayDate: formatShortDate(date),
-    business: 'animals',
-    type: 'income',
-    animal,
-    category,
-    litres,
-    unitPrice,
-    amount,
-    method: String(fd.get('method')),
-    description: desc,
-    isUserAdded: true,
-  });
+  if (editId) {
+    const existing = state.transactions.find((x) => x.id === editId);
+    if (existing) {
+      Object.assign(existing, {
+        date,
+        displayDate: formatShortDate(date),
+        animal,
+        category,
+        litres,
+        unitPrice,
+        amount,
+        method: String(fd.get('method')),
+        description: desc,
+      });
+    }
+    showToast(`Updated ${animal} ${category}: +${formatINR(amount)}`);
+  } else {
+    state.transactions.unshift({
+      id: nextTxId(),
+      date,
+      displayDate: formatShortDate(date),
+      business: 'animals',
+      type: 'income',
+      animal,
+      category,
+      litres,
+      unitPrice,
+      amount,
+      method: String(fd.get('method')),
+      description: desc,
+      isUserAdded: true,
+    });
+    showToast(`Saved ${animal} ${category}: +${formatINR(amount)}`);
+  }
   saveState(state);
   closeModal();
-  showToast(`Saved ${animal} ${category}: +${formatINR(amount)}`);
   render();
 }
 
-function openAnimalExpenseModal() {
-  const today = new Date().toISOString().slice(0, 10);
+function openAnimalExpenseModal(editId = null) {
+  const existing = editId ? state.transactions.find((x) => x.id === editId) : null;
+  const today = existing ? existing.date : new Date().toISOString().slice(0, 10);
+  const cat = existing ? existing.category : 'Food';
+  const method = existing ? existing.method : 'Cash';
+  const selAnimal = existing ? existing.animal : 'All Animals';
   openModal(
-    'Animals — Add Expense',
+    existing ? `Animals — Edit Expense (${existing.id})` : 'Animals — Add Expense',
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitAnimalExpense(event)">
+      <input type="hidden" name="editId" value="${escapeHtml(existing ? existing.id : '')}">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Select Animal</span>
           <select name="animal" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
-            <option value="All Animals">All Animals</option>
-            ${animalOptionsHtml()}
+            <option value="All Animals" ${selAnimal === 'All Animals' ? 'selected' : ''}>All Animals</option>
+            ${animalOptionsHtml(selAnimal === 'All Animals' ? '' : selAnimal)}
           </select>
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Category</span>
           <select name="category" id="animal-exp-cat" onchange="toggleAnimalExpenseFields()" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
-            <option value="Food">Food</option>
-            <option value="Medical">Medical</option>
-            <option value="Purchase">Purchase</option>
+            <option value="Food" ${cat === 'Food' ? 'selected' : ''}>Food</option>
+            <option value="Medical" ${cat === 'Medical' ? 'selected' : ''}>Medical</option>
+            <option value="Purchase" ${cat === 'Purchase' ? 'selected' : ''}>Purchase</option>
           </select>
         </label>
       </div>
-      <div id="animal-food-qty-row" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+      <div id="animal-food-qty-row" ${cat !== 'Food' ? 'hidden' : ''} class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Quantity (Food)</span>
-          <input name="quantity" type="number" step="0.1" min="0.1" placeholder="e.g. 50 (kg/bags)" oninput="autoCalcAmount(this.form,'quantity')" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="quantity" type="number" step="0.1" min="0.1" value="${escapeHtml(existing && existing.quantity != null ? existing.quantity : '')}" placeholder="e.g. 50 (kg/bags)" oninput="autoCalcAmount(this.form,'quantity')" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Unit Price (₹)</span>
-          <input name="unitPrice" type="number" step="0.1" min="0" placeholder="Optional" oninput="autoCalcAmount(this.form,'quantity')" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="unitPrice" type="number" step="0.1" min="0" value="${escapeHtml(existing && existing.unitPrice != null ? existing.unitPrice : '')}" placeholder="Optional" oninput="autoCalcAmount(this.form,'quantity')" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Amount (₹)</span>
-          <input name="amount" type="number" step="0.01" min="1" required placeholder="Enter amount" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="amount" type="number" step="0.01" min="1" required value="${escapeHtml(existing ? existing.amount : '')}" placeholder="Enter amount" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Date</span>
-          <input name="date" type="date" value="${today}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="date" type="date" value="${escapeHtml(today)}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Payment Method</span>
           <select name="method" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
-            <option value="Cash">Cash</option>
-            <option value="UPI">UPI</option>
-            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Cash" ${method === 'Cash' ? 'selected' : ''}>Cash</option>
+            <option value="UPI" ${method === 'UPI' ? 'selected' : ''}>UPI</option>
+            <option value="Bank Transfer" ${method === 'Bank Transfer' ? 'selected' : ''}>Bank Transfer</option>
           </select>
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Notes (Optional)</span>
-          <input name="notes" type="text" placeholder="Optional note" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="notes" type="text" value="${escapeHtml(existing ? existing.description : '')}" placeholder="Optional note" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
-        <button type="submit" class="px-5 py-2 rounded bg-expense-red text-white font-label text-label-lg hover:opacity-90 cursor-pointer">Save Expense</button>
+        <button type="submit" class="px-5 py-2 rounded bg-expense-red text-white font-label text-label-lg hover:opacity-90 cursor-pointer">${existing ? 'Update Expense' : 'Save Expense'}</button>
       </div>
     </form>`
   );
@@ -2683,6 +2896,7 @@ function toggleAnimalExpenseFields() {
 function submitAnimalExpense(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
+  const editId = String(fd.get('editId') || '').trim();
   const animal = String(fd.get('animal'));
   const category = String(fd.get('category'));
   const quantity = category === 'Food' && fd.get('quantity') ? Number(fd.get('quantity')) : null;
@@ -2691,75 +2905,96 @@ function submitAnimalExpense(e) {
   const date = String(fd.get('date'));
   const notes = String(fd.get('notes') || '').trim();
   const desc = notes || `${animal} ${category}${quantity ? ` (Qty: ${quantity})` : ''}`;
-  state.transactions.unshift({
-    id: nextTxId(),
-    date,
-    displayDate: formatShortDate(date),
-    business: 'animals',
-    type: 'expense',
-    animal,
-    category,
-    quantity,
-    unitPrice,
-    amount,
-    method: String(fd.get('method')),
-    description: desc,
-    isUserAdded: true,
-  });
+  if (editId) {
+    const existing = state.transactions.find((x) => x.id === editId);
+    if (existing) {
+      Object.assign(existing, {
+        date,
+        displayDate: formatShortDate(date),
+        animal,
+        category,
+        quantity,
+        unitPrice,
+        amount,
+        method: String(fd.get('method')),
+        description: desc,
+      });
+    }
+    showToast(`Updated ${animal} ${category}: -${formatINR(amount)}`);
+  } else {
+    state.transactions.unshift({
+      id: nextTxId(),
+      date,
+      displayDate: formatShortDate(date),
+      business: 'animals',
+      type: 'expense',
+      animal,
+      category,
+      quantity,
+      unitPrice,
+      amount,
+      method: String(fd.get('method')),
+      description: desc,
+      isUserAdded: true,
+    });
+    showToast(`Saved ${animal} ${category}: -${formatINR(amount)}`);
+  }
   saveState(state);
   closeModal();
-  showToast(`Saved ${animal} ${category}: -${formatINR(amount)}`);
   render();
 }
 
-function openAgriIncomeModal() {
-  const today = new Date().toISOString().slice(0, 10);
+function openAgriIncomeModal(editId = null) {
+  const existing = editId ? state.transactions.find((x) => x.id === editId) : null;
+  const today = existing ? existing.date : new Date().toISOString().slice(0, 10);
+  const method = existing ? existing.method : 'Cash';
   const cropList = [...new Set(state.crops.map((c) => c.name))];
   openModal(
-    'Agriculture — Add Income',
+    existing ? `Agriculture — Edit Income (${existing.id})` : 'Agriculture — Add Income',
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitAgriIncome(event)">
+      <input type="hidden" name="editId" value="${escapeHtml(existing ? existing.id : '')}">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Crop Name</span>
-          <input name="cropName" list="agri-crop-list" required placeholder="e.g. Paddy, Sugarcane" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="cropName" list="agri-crop-list" required value="${escapeHtml(existing ? (existing.cropName || '') : '')}" placeholder="e.g. Paddy, Sugarcane" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
           <datalist id="agri-crop-list">${cropList.map((n) => `<option value="${escapeHtml(n)}">`).join('')}</datalist>
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Date</span>
-          <input name="date" type="date" value="${today}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="date" type="date" value="${escapeHtml(today)}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Quantity</span>
-          <input name="quantity" type="number" step="0.01" min="0.01" required placeholder="Qty" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="quantity" type="number" step="0.01" min="0.01" required value="${escapeHtml(existing && existing.quantity != null ? existing.quantity : '')}" placeholder="Qty" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Price (₹)</span>
-          <input name="unitPrice" type="number" step="0.01" min="0.01" required placeholder="Price" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="unitPrice" type="number" step="0.01" min="0.01" required value="${escapeHtml(existing && existing.unitPrice != null ? existing.unitPrice : '')}" placeholder="Price" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Amount (₹)</span>
-          <input name="amount" type="number" step="0.01" min="1" required placeholder="Auto" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="amount" type="number" step="0.01" min="1" required value="${escapeHtml(existing ? existing.amount : '')}" placeholder="Auto" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Payment Method</span>
           <select name="method" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
-            <option value="Cash">Cash</option>
-            <option value="UPI">UPI</option>
-            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Cash" ${method === 'Cash' ? 'selected' : ''}>Cash</option>
+            <option value="UPI" ${method === 'UPI' ? 'selected' : ''}>UPI</option>
+            <option value="Bank Transfer" ${method === 'Bank Transfer' ? 'selected' : ''}>Bank Transfer</option>
           </select>
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Notes (Optional)</span>
-          <input name="notes" type="text" placeholder="Optional note" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="notes" type="text" value="${escapeHtml(existing ? existing.description : '')}" placeholder="Optional note" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
-        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">Save Income</button>
+        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">${existing ? 'Update Income' : 'Save Income'}</button>
       </div>
     </form>`
   );
@@ -2768,82 +3003,104 @@ function openAgriIncomeModal() {
 function submitAgriIncome(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
+  const editId = String(fd.get('editId') || '').trim();
   const cropName = String(fd.get('cropName')).trim();
   const quantity = Number(fd.get('quantity'));
   const unitPrice = Number(fd.get('unitPrice'));
   const amount = Number(fd.get('amount'));
   const date = String(fd.get('date'));
   const notes = String(fd.get('notes') || '').trim();
-  state.transactions.unshift({
-    id: nextTxId(),
-    date,
-    displayDate: formatShortDate(date),
-    business: 'agriculture',
-    type: 'income',
-    cropName,
-    category: 'Crop Sale',
-    quantity,
-    unitPrice,
-    amount,
-    method: String(fd.get('method')),
-    description: notes || `${cropName} (Qty: ${quantity} × ₹${unitPrice})`,
-    isUserAdded: true,
-  });
+  const desc = notes || `${cropName} (Qty: ${quantity} × ₹${unitPrice})`;
+  if (editId) {
+    const existing = state.transactions.find((x) => x.id === editId);
+    if (existing) {
+      Object.assign(existing, {
+        date,
+        displayDate: formatShortDate(date),
+        cropName,
+        quantity,
+        unitPrice,
+        amount,
+        method: String(fd.get('method')),
+        description: desc,
+      });
+    }
+    showToast(`Updated ${cropName} income: +${formatINR(amount)}`);
+  } else {
+    state.transactions.unshift({
+      id: nextTxId(),
+      date,
+      displayDate: formatShortDate(date),
+      business: 'agriculture',
+      type: 'income',
+      cropName,
+      category: 'Crop Sale',
+      quantity,
+      unitPrice,
+      amount,
+      method: String(fd.get('method')),
+      description: desc,
+      isUserAdded: true,
+    });
+    showToast(`Saved ${cropName} income: +${formatINR(amount)}`);
+  }
   saveState(state);
   closeModal();
-  showToast(`Saved ${cropName} income: +${formatINR(amount)}`);
   render();
 }
 
-function openAgriExpenseModal() {
-  const today = new Date().toISOString().slice(0, 10);
+function openAgriExpenseModal(editId = null) {
+  const existing = editId ? state.transactions.find((x) => x.id === editId) : null;
+  const today = existing ? existing.date : new Date().toISOString().slice(0, 10);
+  const method = existing ? existing.method : 'Cash';
   openModal(
-    'Agriculture — Add Expense',
+    existing ? `Agriculture — Edit Expense (${existing.id})` : 'Agriculture — Add Expense',
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitAgriExpense(event)">
+      <input type="hidden" name="editId" value="${escapeHtml(existing ? existing.id : '')}">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Type of Expense</span>
-          <input name="category" list="agri-exp-list" required placeholder="Seeds, Fertilizer, Labour..." class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="category" list="agri-exp-list" required value="${escapeHtml(existing ? existing.category : '')}" placeholder="Seeds, Fertilizer, Labour..." class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
           <datalist id="agri-exp-list">
             <option value="Seeds"><option value="Fertilizer"><option value="Labour"><option value="Pesticide"><option value="Tractor / Ploughing"><option value="Irrigation"><option value="Other">
           </datalist>
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Date</span>
-          <input name="date" type="date" value="${today}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="date" type="date" value="${escapeHtml(today)}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Quantity</span>
-          <input name="quantity" type="number" step="0.01" min="0.01" required placeholder="Qty" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="quantity" type="number" step="0.01" min="0.01" required value="${escapeHtml(existing && existing.quantity != null ? existing.quantity : '')}" placeholder="Qty" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Price (₹)</span>
-          <input name="unitPrice" type="number" step="0.01" min="0.01" required placeholder="Price" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="unitPrice" type="number" step="0.01" min="0.01" required value="${escapeHtml(existing && existing.unitPrice != null ? existing.unitPrice : '')}" placeholder="Price" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Amount (₹)</span>
-          <input name="amount" type="number" step="0.01" min="1" required placeholder="Auto" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="amount" type="number" step="0.01" min="1" required value="${escapeHtml(existing ? existing.amount : '')}" placeholder="Auto" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Payment Method</span>
           <select name="method" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
-            <option value="Cash">Cash</option>
-            <option value="UPI">UPI</option>
-            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Cash" ${method === 'Cash' ? 'selected' : ''}>Cash</option>
+            <option value="UPI" ${method === 'UPI' ? 'selected' : ''}>UPI</option>
+            <option value="Bank Transfer" ${method === 'Bank Transfer' ? 'selected' : ''}>Bank Transfer</option>
           </select>
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Notes (Optional)</span>
-          <input name="notes" type="text" placeholder="Optional note" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="notes" type="text" value="${escapeHtml(existing ? existing.description : '')}" placeholder="Optional note" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
-        <button type="submit" class="px-5 py-2 rounded bg-expense-red text-white font-label text-label-lg hover:opacity-90 cursor-pointer">Save Expense</button>
+        <button type="submit" class="px-5 py-2 rounded bg-expense-red text-white font-label text-label-lg hover:opacity-90 cursor-pointer">${existing ? 'Update Expense' : 'Save Expense'}</button>
       </div>
     </form>`
   );
@@ -2852,78 +3109,100 @@ function openAgriExpenseModal() {
 function submitAgriExpense(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
+  const editId = String(fd.get('editId') || '').trim();
   const category = String(fd.get('category')).trim();
   const quantity = Number(fd.get('quantity'));
   const unitPrice = Number(fd.get('unitPrice'));
   const amount = Number(fd.get('amount'));
   const date = String(fd.get('date'));
   const notes = String(fd.get('notes') || '').trim();
-  state.transactions.unshift({
-    id: nextTxId(),
-    date,
-    displayDate: formatShortDate(date),
-    business: 'agriculture',
-    type: 'expense',
-    category,
-    quantity,
-    unitPrice,
-    amount,
-    method: String(fd.get('method')),
-    description: notes || `${category} (Qty: ${quantity} × ₹${unitPrice})`,
-    isUserAdded: true,
-  });
+  const desc = notes || `${category} (Qty: ${quantity} × ₹${unitPrice})`;
+  if (editId) {
+    const existing = state.transactions.find((x) => x.id === editId);
+    if (existing) {
+      Object.assign(existing, {
+        date,
+        displayDate: formatShortDate(date),
+        category,
+        quantity,
+        unitPrice,
+        amount,
+        method: String(fd.get('method')),
+        description: desc,
+      });
+    }
+    showToast(`Updated ${category} expense: -${formatINR(amount)}`);
+  } else {
+    state.transactions.unshift({
+      id: nextTxId(),
+      date,
+      displayDate: formatShortDate(date),
+      business: 'agriculture',
+      type: 'expense',
+      category,
+      quantity,
+      unitPrice,
+      amount,
+      method: String(fd.get('method')),
+      description: desc,
+      isUserAdded: true,
+    });
+    showToast(`Saved ${category} expense: -${formatINR(amount)}`);
+  }
   saveState(state);
   closeModal();
-  showToast(`Saved ${category} expense: -${formatINR(amount)}`);
   render();
 }
 
-function openLoomIncomeModal() {
-  const today = new Date().toISOString().slice(0, 10);
+function openLoomIncomeModal(editId = null) {
+  const existing = editId ? state.transactions.find((x) => x.id === editId) : null;
+  const today = existing ? existing.date : new Date().toISOString().slice(0, 10);
+  const method = existing ? existing.method : 'Bank Transfer';
   openModal(
-    'Power Loom — Add Income',
+    existing ? `Power Loom — Edit Income (${existing.id})` : 'Power Loom — Add Income',
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitLoomIncome(event)">
+      <input type="hidden" name="editId" value="${escapeHtml(existing ? existing.id : '')}">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Loom No.</span>
-          <input name="loomNo" required placeholder="e.g. Loom 1" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="loomNo" required value="${escapeHtml(existing ? (existing.loomNo || '') : '')}" placeholder="e.g. Loom 1" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Date</span>
-          <input name="date" type="date" value="${today}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="date" type="date" value="${escapeHtml(today)}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Quantity</span>
-          <input name="quantity" type="number" step="0.01" min="0.01" required placeholder="Qty" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="quantity" type="number" step="0.01" min="0.01" required value="${escapeHtml(existing && existing.quantity != null ? existing.quantity : '')}" placeholder="Qty" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Price (₹)</span>
-          <input name="unitPrice" type="number" step="0.01" min="0.01" required placeholder="Price" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="unitPrice" type="number" step="0.01" min="0.01" required value="${escapeHtml(existing && existing.unitPrice != null ? existing.unitPrice : '')}" placeholder="Price" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Amount (₹)</span>
-          <input name="amount" type="number" step="0.01" min="1" required placeholder="Auto" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="amount" type="number" step="0.01" min="1" required value="${escapeHtml(existing ? existing.amount : '')}" placeholder="Auto" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Payment Method</span>
           <select name="method" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
-            <option value="Bank Transfer">Bank Transfer</option>
-            <option value="UPI">UPI</option>
-            <option value="Cash">Cash</option>
+            <option value="Bank Transfer" ${method === 'Bank Transfer' ? 'selected' : ''}>Bank Transfer</option>
+            <option value="UPI" ${method === 'UPI' ? 'selected' : ''}>UPI</option>
+            <option value="Cash" ${method === 'Cash' ? 'selected' : ''}>Cash</option>
           </select>
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Notes (Optional)</span>
-          <input name="notes" type="text" placeholder="Optional note" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="notes" type="text" value="${escapeHtml(existing ? existing.description : '')}" placeholder="Optional note" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
-        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">Save Income</button>
+        <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-dark-green cursor-pointer">${existing ? 'Update Income' : 'Save Income'}</button>
       </div>
     </form>`
   );
@@ -2932,83 +3211,108 @@ function openLoomIncomeModal() {
 function submitLoomIncome(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
+  const editId = String(fd.get('editId') || '').trim();
   const loomNo = String(fd.get('loomNo')).trim();
   const quantity = Number(fd.get('quantity'));
   const unitPrice = Number(fd.get('unitPrice'));
   const amount = Number(fd.get('amount'));
   const date = String(fd.get('date'));
   const notes = String(fd.get('notes') || '').trim();
-  state.transactions.unshift({
-    id: nextTxId(),
-    date,
-    displayDate: formatShortDate(date),
-    business: 'power-loom',
-    type: 'income',
-    loomNo,
-    category: 'Cloth Income',
-    quantity,
-    unitPrice,
-    amount,
-    method: String(fd.get('method')),
-    description: notes || `${loomNo} Cloth (Qty: ${quantity} × ₹${unitPrice})`,
-    isUserAdded: true,
-  });
-  state.monthlySeries[state.monthlySeries.length - 1].loomMeters += quantity;
+  const desc = notes || `${loomNo} Cloth (Qty: ${quantity} × ₹${unitPrice})`;
+  const last = state.monthlySeries[state.monthlySeries.length - 1];
+  if (editId) {
+    const existing = state.transactions.find((x) => x.id === editId);
+    if (existing) {
+      const oldQty = Number(existing.quantity || 0);
+      Object.assign(existing, {
+        date,
+        displayDate: formatShortDate(date),
+        loomNo,
+        quantity,
+        unitPrice,
+        amount,
+        method: String(fd.get('method')),
+        description: desc,
+      });
+      if (last) last.loomMeters = Math.max(0, Number(last.loomMeters || 0) - oldQty + quantity);
+    }
+    showToast(`Updated ${loomNo} income: +${formatINR(amount)}`);
+  } else {
+    state.transactions.unshift({
+      id: nextTxId(),
+      date,
+      displayDate: formatShortDate(date),
+      business: 'power-loom',
+      type: 'income',
+      loomNo,
+      category: 'Cloth Income',
+      quantity,
+      unitPrice,
+      amount,
+      method: String(fd.get('method')),
+      description: desc,
+      isUserAdded: true,
+    });
+    if (last) last.loomMeters = Number(last.loomMeters || 0) + quantity;
+    showToast(`Saved ${loomNo} income: +${formatINR(amount)}`);
+  }
   saveState(state);
   closeModal();
-  showToast(`Saved ${loomNo} income: +${formatINR(amount)}`);
   render();
 }
 
-function openLoomExpenseModal() {
-  const today = new Date().toISOString().slice(0, 10);
+function openLoomExpenseModal(editId = null) {
+  const existing = editId ? state.transactions.find((x) => x.id === editId) : null;
+  const today = existing ? existing.date : new Date().toISOString().slice(0, 10);
+  const method = existing ? existing.method : 'Cash';
   openModal(
-    'Power Loom — Add Expense',
+    existing ? `Power Loom — Edit Expense (${existing.id})` : 'Power Loom — Add Expense',
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitLoomExpense(event)">
+      <input type="hidden" name="editId" value="${escapeHtml(existing ? existing.id : '')}">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Type of Expense</span>
-          <input name="category" list="loom-exp-list" required placeholder="Yarn, Electricity, Maint..." class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="category" list="loom-exp-list" required value="${escapeHtml(existing ? existing.category : '')}" placeholder="Yarn, Electricity, Maint..." class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
           <datalist id="loom-exp-list">
             <option value="Yarn"><option value="Electricity"><option value="Machine Maintenance"><option value="Repair"><option value="Transport"><option value="Other">
           </datalist>
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Date</span>
-          <input name="date" type="date" value="${today}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="date" type="date" value="${escapeHtml(today)}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Quantity</span>
-          <input name="quantity" type="number" step="0.01" min="0.01" required placeholder="Qty" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="quantity" type="number" step="0.01" min="0.01" required value="${escapeHtml(existing && existing.quantity != null ? existing.quantity : '')}" placeholder="Qty" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Price (₹)</span>
-          <input name="unitPrice" type="number" step="0.01" min="0.01" required placeholder="Price" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="unitPrice" type="number" step="0.01" min="0.01" required value="${escapeHtml(existing && existing.unitPrice != null ? existing.unitPrice : '')}" placeholder="Price" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Amount (₹)</span>
-          <input name="amount" type="number" step="0.01" min="1" required placeholder="Auto" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="amount" type="number" step="0.01" min="1" required value="${escapeHtml(existing ? existing.amount : '')}" placeholder="Auto" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Payment Method</span>
           <select name="method" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
-            <option value="Cash">Cash</option>
-            <option value="UPI">UPI</option>
-            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Cash" ${method === 'Cash' ? 'selected' : ''}>Cash</option>
+            <option value="UPI" ${method === 'UPI' ? 'selected' : ''}>UPI</option>
+            <option value="Bank Transfer" ${method === 'Bank Transfer' ? 'selected' : ''}>Bank Transfer</option>
           </select>
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Notes (Optional)</span>
-          <input name="notes" type="text" placeholder="Optional note" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="notes" type="text" value="${escapeHtml(existing ? existing.description : '')}" placeholder="Optional note" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
-        <button type="submit" class="px-5 py-2 rounded bg-expense-red text-white font-label text-label-lg hover:opacity-90 cursor-pointer">Save Expense</button>
+        <button type="submit" class="px-5 py-2 rounded bg-expense-red text-white font-label text-label-lg hover:opacity-90 cursor-pointer">${existing ? 'Update Expense' : 'Save Expense'}</button>
       </div>
     </form>`
   );
@@ -3017,81 +3321,103 @@ function openLoomExpenseModal() {
 function submitLoomExpense(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
+  const editId = String(fd.get('editId') || '').trim();
   const category = String(fd.get('category')).trim();
   const quantity = Number(fd.get('quantity'));
   const unitPrice = Number(fd.get('unitPrice'));
   const amount = Number(fd.get('amount'));
   const date = String(fd.get('date'));
   const notes = String(fd.get('notes') || '').trim();
-  state.transactions.unshift({
-    id: nextTxId(),
-    date,
-    displayDate: formatShortDate(date),
-    business: 'power-loom',
-    type: 'expense',
-    category,
-    quantity,
-    unitPrice,
-    amount,
-    method: String(fd.get('method')),
-    description: notes || `${category} (Qty: ${quantity} × ₹${unitPrice})`,
-    isUserAdded: true,
-  });
+  const desc = notes || `${category} (Qty: ${quantity} × ₹${unitPrice})`;
+  if (editId) {
+    const existing = state.transactions.find((x) => x.id === editId);
+    if (existing) {
+      Object.assign(existing, {
+        date,
+        displayDate: formatShortDate(date),
+        category,
+        quantity,
+        unitPrice,
+        amount,
+        method: String(fd.get('method')),
+        description: desc,
+      });
+    }
+    showToast(`Updated ${category} expense: -${formatINR(amount)}`);
+  } else {
+    state.transactions.unshift({
+      id: nextTxId(),
+      date,
+      displayDate: formatShortDate(date),
+      business: 'power-loom',
+      type: 'expense',
+      category,
+      quantity,
+      unitPrice,
+      amount,
+      method: String(fd.get('method')),
+      description: desc,
+      isUserAdded: true,
+    });
+    showToast(`Saved ${category} expense: -${formatINR(amount)}`);
+  }
   saveState(state);
   closeModal();
-  showToast(`Saved ${category} expense: -${formatINR(amount)}`);
   render();
 }
 
-function openLoomSalaryModal() {
-  const today = new Date().toISOString().slice(0, 10);
+function openLoomSalaryModal(editId = null) {
+  const existing = editId ? state.transactions.find((x) => x.id === editId) : null;
+  const today = existing ? existing.date : new Date().toISOString().slice(0, 10);
+  const method = existing ? existing.method : 'Cash';
   openModal(
-    'Power Loom — Add Salary',
+    existing ? `Power Loom — Edit Salary (${existing.id})` : 'Power Loom — Add Salary',
     `<form class="flex flex-col gap-gutter-md" onsubmit="submitLoomSalary(event)">
+      <input type="hidden" name="editId" value="${escapeHtml(existing ? existing.id : '')}">
       <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant bg-warning-container/60 text-on-warning-container px-3 py-2 rounded">
         Salary entries are automatically deducted from Power Loom Net Profit and Family Balance.
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Worker Name</span>
-          <input name="workerName" required placeholder="Enter name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="workerName" required value="${escapeHtml(existing ? (existing.workerName || '') : '')}" placeholder="Enter name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Loom No.</span>
-          <input name="loomNo" required placeholder="e.g. Loom 1" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="loomNo" required value="${escapeHtml(existing ? (existing.loomNo || '') : '')}" placeholder="e.g. Loom 1" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Date</span>
-          <input name="date" type="date" value="${today}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
+          <input name="date" type="date" value="${escapeHtml(today)}" required class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Payment Method</span>
           <select name="method" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md">
-            <option value="Cash">Cash</option>
-            <option value="UPI">UPI</option>
-            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Cash" ${method === 'Cash' ? 'selected' : ''}>Cash</option>
+            <option value="UPI" ${method === 'UPI' ? 'selected' : ''}>UPI</option>
+            <option value="Bank Transfer" ${method === 'Bank Transfer' ? 'selected' : ''}>Bank Transfer</option>
           </select>
         </label>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Quantity</span>
-          <input name="quantity" type="number" step="0.01" min="0.01" required placeholder="Qty" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="quantity" type="number" step="0.01" min="0.01" required value="${escapeHtml(existing && existing.quantity != null ? existing.quantity : '')}" placeholder="Qty" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Price (₹)</span>
-          <input name="unitPrice" type="number" step="0.01" min="0.01" required placeholder="Rate" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="unitPrice" type="number" step="0.01" min="0.01" required value="${escapeHtml(existing && existing.unitPrice != null ? existing.unitPrice : '')}" placeholder="Rate" oninput="autoCalcAmount(this.form)" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm">Amount (₹)</span>
-          <input name="amount" type="number" step="0.01" min="1" required placeholder="Auto" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
+          <input name="amount" type="number" step="0.01" min="1" required value="${escapeHtml(existing ? existing.amount : '')}" placeholder="Auto" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface py-2 px-3 text-body-md tabular-nums">
         </label>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded fl-card font-label text-label-lg cursor-pointer">Cancel</button>
-        <button type="submit" class="px-5 py-2 rounded bg-warning text-white font-label text-label-lg hover:opacity-90 cursor-pointer">Save Salary</button>
+        <button type="submit" class="px-5 py-2 rounded bg-warning text-white font-label text-label-lg hover:opacity-90 cursor-pointer">${existing ? 'Update Salary' : 'Save Salary'}</button>
       </div>
     </form>`
   );
@@ -3100,70 +3426,105 @@ function openLoomSalaryModal() {
 function submitLoomSalary(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
+  const editId = String(fd.get('editId') || '').trim();
   const workerName = String(fd.get('workerName')).trim();
   const loomNo = String(fd.get('loomNo')).trim();
   const quantity = Number(fd.get('quantity'));
   const unitPrice = Number(fd.get('unitPrice'));
   const amount = Number(fd.get('amount'));
   const date = String(fd.get('date'));
-  state.transactions.unshift({
-    id: nextTxId(),
-    date,
-    displayDate: formatShortDate(date),
-    business: 'power-loom',
-    type: 'expense',
-    isSalary: true,
-    workerName,
-    loomNo,
-    category: 'Salary',
-    quantity,
-    unitPrice,
-    amount,
-    method: String(fd.get('method')),
-    description: `Salary: ${workerName} (${loomNo}, Qty: ${quantity} × ₹${unitPrice})`,
-    isUserAdded: true,
-  });
+  if (editId) {
+    const existing = state.transactions.find((x) => x.id === editId);
+    if (existing) {
+      Object.assign(existing, {
+        date,
+        displayDate: formatShortDate(date),
+        isSalary: true,
+        workerName,
+        loomNo,
+        category: 'Salary',
+        quantity,
+        unitPrice,
+        amount,
+        method: String(fd.get('method')),
+        description: `Salary: ${workerName} (${loomNo}, Qty: ${quantity} × ₹${unitPrice})`,
+      });
+    }
+    showToast(`Updated salary (${workerName}): -${formatINR(amount)}`);
+  } else {
+    state.transactions.unshift({
+      id: nextTxId(),
+      date,
+      displayDate: formatShortDate(date),
+      business: 'power-loom',
+      type: 'expense',
+      isSalary: true,
+      workerName,
+      loomNo,
+      category: 'Salary',
+      quantity,
+      unitPrice,
+      amount,
+      method: String(fd.get('method')),
+      description: `Salary: ${workerName} (${loomNo}, Qty: ${quantity} × ₹${unitPrice})`,
+      isUserAdded: true,
+    });
+    showToast(`Salary saved (${workerName}): -${formatINR(amount)}`);
+  }
   saveState(state);
   closeModal();
-  showToast(`Salary saved (${workerName}): -${formatINR(amount)}`);
   render();
 }
 
 function submitAnimal(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
-  state.animals.push({
-    id: 'ANM-' + (state.animals.length + 1),
+  const editId = String(fd.get('editId') || '').trim();
+  const payload = {
     group: String(fd.get('group')).trim(),
     type: String(fd.get('type')),
     qty: Number(fd.get('qty')),
     dailyMilk: Number(fd.get('dailyMilk')),
     salesQty: Number(fd.get('salesQty')),
     pricePerLitre: Number(fd.get('price')),
-  });
+  };
+  if (editId) {
+    const existing = state.animals.find((x) => x.id === editId);
+    if (existing) Object.assign(existing, payload);
+    showToast(`Updated ${payload.group}`);
+  } else {
+    state.animals.push({ id: nextId(state.animals, 'ANM-'), ...payload });
+    showToast('Animal batch added');
+  }
   saveState(state);
   closeModal();
-  showToast('Animal batch added');
   render();
 }
 
 function submitCrop(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
+  const editId = String(fd.get('editId') || '').trim();
   const acres = Number(fd.get('acres'));
-  state.crops.push({
-    id: 'CRP-' + (state.crops.length + 1),
+  const payload = {
     name: String(fd.get('name')).trim(),
     land: `${String(fd.get('land')).trim()} (${acres} Acres)`,
     acres,
     season: String(fd.get('season')),
     production: Number(fd.get('production')),
-    status: 'Growing',
+    status: String(fd.get('status') || 'Growing'),
     profit: Number(fd.get('profit')),
-  });
+  };
+  if (editId) {
+    const existing = state.crops.find((x) => x.id === editId);
+    if (existing) Object.assign(existing, payload);
+    showToast(`Updated ${payload.name}`);
+  } else {
+    state.crops.push({ id: nextId(state.crops, 'CRP-'), ...payload });
+    showToast('Crop record added');
+  }
   saveState(state);
   closeModal();
-  showToast('Crop record added');
   render();
 }
 
@@ -3177,41 +3538,70 @@ function toggleCropStatus(id) {
 }
 
 function nextOrderId() {
-  const maxNum = state.loomOrders.reduce((mx, o) => {
-    const m = String(o.id || '').match(/(\d+)$/);
-    return m ? Math.max(mx, Number(m[1])) : mx;
-  }, 0);
-  return 'ORD-' + (maxNum + 1);
+  return nextId(state.loomOrders, 'ORD-');
 }
 
 function submitLoomOrder(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
+  const editId = String(fd.get('editId') || '').trim();
+  const customer = String(fd.get('customer')).trim();
   const meters = Number(fd.get('meters'));
   const amount = Number(fd.get('amount'));
   const status = String(fd.get('status'));
-  const id = nextOrderId();
-  state.loomOrders.unshift({ id, customer: String(fd.get('customer')).trim(), meters, status, amount });
-  state.monthlySeries[state.monthlySeries.length - 1].loomMeters += meters;
-  if (status === 'Paid') {
-    const today = new Date().toISOString().slice(0, 10);
-    state.transactions.unshift({
-      id: nextTxId(),
-      date: today,
-      displayDate: formatShortDate(today),
-      business: 'power-loom',
-      category: 'Cloth Order',
-      description: `${String(fd.get('customer')).trim()} (${id})`,
-      method: 'Bank Transfer',
-      type: 'income',
-      amount,
-      isOrderSettlement: true,
-      isUserAdded: true,
-    });
+  const last = state.monthlySeries[state.monthlySeries.length - 1];
+  if (editId) {
+    const existing = state.loomOrders.find((x) => x.id === editId);
+    if (existing) {
+      const oldMeters = Number(existing.meters || 0);
+      const wasPaid = existing.status === 'Paid';
+      existing.customer = customer;
+      existing.meters = meters;
+      existing.amount = amount;
+      existing.status = status;
+      if (last) last.loomMeters = Math.max(0, Number(last.loomMeters || 0) - oldMeters + meters);
+      if (!wasPaid && status === 'Paid') {
+        const today = new Date().toISOString().slice(0, 10);
+        state.transactions.unshift({
+          id: nextTxId(),
+          date: today,
+          displayDate: formatShortDate(today),
+          business: 'power-loom',
+          category: 'Cloth Order',
+          description: `Payment received: ${customer} (${existing.id})`,
+          method: 'Bank Transfer',
+          type: 'income',
+          amount,
+          isOrderSettlement: true,
+          isUserAdded: true,
+        });
+      }
+      showToast(`Order ${existing.id} updated`);
+    }
+  } else {
+    const id = nextOrderId();
+    state.loomOrders.unshift({ id, customer, meters, status, amount });
+    if (last) last.loomMeters = Number(last.loomMeters || 0) + meters;
+    if (status === 'Paid') {
+      const today = new Date().toISOString().slice(0, 10);
+      state.transactions.unshift({
+        id: nextTxId(),
+        date: today,
+        displayDate: formatShortDate(today),
+        business: 'power-loom',
+        category: 'Cloth Order',
+        description: `${customer} (${id})`,
+        method: 'Bank Transfer',
+        type: 'income',
+        amount,
+        isOrderSettlement: true,
+        isUserAdded: true,
+      });
+    }
+    showToast(`Order ${id} saved`);
   }
   saveState(state);
   closeModal();
-  showToast(`Order ${id} saved`);
   render();
 }
 
@@ -3241,16 +3631,23 @@ function markOrderPaid(id) {
 function submitGoal(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
-  state.savingsGoals.push({
-    id: 'SAV-' + (state.savingsGoals.length + 1),
+  const editId = String(fd.get('editId') || '').trim();
+  const payload = {
     name: String(fd.get('name')).trim(),
     target: Number(fd.get('target')),
     saved: Number(fd.get('saved')),
     due: String(fd.get('due')).trim(),
-  });
+  };
+  if (editId) {
+    const existing = state.savingsGoals.find((x) => x.id === editId);
+    if (existing) Object.assign(existing, payload);
+    showToast(`Updated ${payload.name}`);
+  } else {
+    state.savingsGoals.push({ id: nextId(state.savingsGoals, 'SAV-'), ...payload });
+    showToast('Savings goal created');
+  }
   saveState(state);
   closeModal();
-  showToast('Savings goal created');
   render();
 }
 
